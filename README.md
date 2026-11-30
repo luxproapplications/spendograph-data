@@ -29,3 +29,5 @@ Workflows: `publish.yml` (daily, builds fuel packs and deploys Pages) and `tiles
 - Italy: MIMIT, Osservaprezzi Carburanti (open data, IODL 2.0).
 
 Only aggregated data is published. This is not a commercial service.
+
+- Serbia: mandatory retail price lists on data.gov.rs (Serbian Open Data License); published as `grocery/RS.json`, aggregated by `scripts/build-serbia.mjs` (products sold by at least 3 chains).
