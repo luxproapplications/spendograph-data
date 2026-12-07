@@ -1,7 +1,7 @@
 // Buduje kafelki sklepów i stacji dla krajów. Użycie: node scripts/build-tiles.mjs --countries PL,DE --out tiles [--input plik.json]
 // Pliki: <out>/<KRAJ>/<kolumna>_<wiersz>.json oraz <out>/index.json. Jeden kraj naraz, z przerwą między zapytaniami do Overpass.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { bounds, buildTiles, chunks, countryQuery, parseOverpass, TILE } from './lib/tiles.mjs';
+import { bounds, buildTiles, checkLoss, chunks, countryQuery, incomplete, parseOverpass, TILE } from './lib/tiles.mjs';
 
 // przybliżone prostokąty krajów, dzielone na kawałki; kraj bez wpisu jest pobierany jednym zapytaniem
 const COUNTRY_BOX = { PL: [49.0, 14.1, 54.9, 24.2] };
@@ -25,7 +25,11 @@ async function overpass(query) {
           signal: AbortSignal.timeout(700_000),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status} from ${url}`);
-        return await res.json();
+        const json = await res.json();
+        const reason = incomplete(json);
+        // niepełna odpowiedź to błąd jak każdy inny: próbujemy drugiego serwera i jeszcze raz po przerwie
+        if (reason) throw new Error(`incomplete answer from ${url}: ${reason}`);
+        return json;
       } catch (error) {
         last = error;
         console.error(`overpass: ${error.message}`);
@@ -55,6 +59,7 @@ for (const code of countries) {
     stores = parseOverpass(await overpass(countryQuery(code)));
   }
   if (stores.length < MIN_STORES && !args.input) throw new Error(`${code}: only ${stores.length} places, refusing to replace tiles`);
+  if (!args.input) checkLoss(code, stores.length, index.countries[code]?.places);
   const tiles = buildTiles(stores, code);
   await rm(`${out}/${code}`, { recursive: true, force: true });
   await mkdir(`${out}/${code}`, { recursive: true });

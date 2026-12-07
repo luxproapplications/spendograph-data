@@ -79,3 +79,21 @@ export function bounds(stores) {
   }
   return [round(minLat), round(minLon), round(maxLat), round(maxLon)];
 }
+
+
+/**
+ * Overpass potrafi odpowiedzieć 200 z częścią danych i dopiskiem "runtime error" (przekroczony czas lub pamięć).
+ * Zwraca powód, gdy odpowiedź jest niepełna, albo null.
+ */
+export function incomplete(json) {
+  if (!Array.isArray(json?.elements)) return 'no elements in the answer';
+  const remark = String(json.remark ?? '');
+  return /error|timed out|out of memory/i.test(remark) ? remark : null;
+}
+
+/** Sklepów z miesiąca na miesiąc nie ubywa wyraźnie: większy ubytek to nieudane pobranie i starych kafelków nie ruszamy. */
+export function checkLoss(code, places, previous, tolerance = 0.03) {
+  if (previous && places < previous * (1 - tolerance)) {
+    throw new Error(`${code}: ${places} places instead of ${previous}, refusing to replace tiles`);
+  }
+}

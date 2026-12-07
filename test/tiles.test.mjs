@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bounds, buildTiles, column, parseOverpass, row } from '../scripts/lib/tiles.mjs';
+import { bounds, buildTiles, checkLoss, column, incomplete, parseOverpass, row } from '../scripts/lib/tiles.mjs';
 
 const sample = {
   elements: [
@@ -37,4 +37,19 @@ test('buildTiles groups nearby places and records country', () => {
 
 test('bounds cover all places', () => {
   assert.deepEqual(bounds(parseOverpass(sample)), [52.2297, 21.0122, 52.5, 21.5]);
+});
+
+test('an Overpass answer cut short by the server is recognised, an ordinary remark is not', () => {
+  assert.match(incomplete({ elements: [{}], remark: 'runtime error: Query timed out in "query" at line 1' }), /timed out/);
+  assert.match(incomplete({ elements: [], remark: 'runtime error: Query run out of memory using about 512 MB' }), /memory/);
+  assert.match(incomplete({}), /no elements/);
+  assert.equal(incomplete({ elements: [] }), null);
+});
+
+test('a rebuild that loses a noticeable part of the places is refused', () => {
+  // liczby z odświeżenia 1.12.2026, które po cichu zgubiło ponad tysiąc kafelków
+  assert.throws(() => checkLoss('PL', 48204, 53735), /refusing/);
+  assert.doesNotThrow(() => checkLoss('PL', 53000, 53735));
+  assert.doesNotThrow(() => checkLoss('PL', 54500, 53735));
+  assert.doesNotThrow(() => checkLoss('DE', 900, undefined));
 });
