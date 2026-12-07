@@ -38,6 +38,8 @@ jobs:
       - name: Assemble site
         run: |
           node scripts/build-serbia.mjs --out site --fallback-url "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}" 2>&1 | tee -a site/build.log
+          mkdir -p site/grocery
+          cp seed/grocery/PL.json site/grocery/PL.json
           cp -r tiles site/tiles
           cp README.md site/README.md
           cp privacy.html site/privacy.html
@@ -45,7 +47,7 @@ jobs:
           <!doctype html><meta charset="utf-8"><title>Spendograph data</title>
           <h1>Spendograph data</h1>
           <p>Open data packs for the Spendograph app: daily fuel price medians (ES, IT) and monthly store and station tiles.</p>
-          <p>Serbian grocery price lists: data.gov.rs (Serbian Open Data License). Map data © OpenStreetMap contributors, ODbL. Fuel prices: Ministerio para la Transición Ecológica (ES), MIMIT Osservaprezzi Carburanti (IT).</p>
+          <p>Polish grocery prices: single recent shop receipts. Serbian grocery price lists: data.gov.rs (Serbian Open Data License). Map data © OpenStreetMap contributors, ODbL. Fuel prices: Ministerio para la Transición Ecológica (ES), MIMIT Osservaprezzi Carburanti (IT).</p>
           <p><a href="README.md">Details</a></p>
           EOF
       - uses: actions/configure-pages@v5
