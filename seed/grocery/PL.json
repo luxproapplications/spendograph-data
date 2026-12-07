@@ -4,13 +4,21 @@
   "currency": "PLN",
   "generated": "2026-12-07",
   "note": "Ceny z pojedynczych paragonow fiskalnych, nie starszych niz miesiac w dniu dodania. Moga dotyczyc jednego sklepu sieci.",
-  "stores": ["Biedronka"],
+  "stores": ["Biedronka","Lidl"],
   "products": [
-    ["", "Ser topiony szczypiorkowy Światowid", "100 g"],
-    ["", "Bułka Wyśmienita", "70 g"]
+    ["","Ser topiony szczypiorkowy Światowid","100 g"],
+    ["","Bułka Wyśmienita","70 g"],
+    ["","Marakuja","3 szt"],
+    ["","Herbata mięta i rumianek",""],
+    ["","Śliwki okrągłe luz","1 kg"],
+    ["","Tabletki do zmywarki Ludwik","95 szt"]
   ],
   "prices": [
-    [0, 0, 249, 0, "", "2026-12-02"],
-    [1, 0, 125, 0, "", "2026-12-02"]
+    [0,0,249,0,"","2026-12-02"],
+    [1,0,125,0,"","2026-12-02"],
+    [2,1,799,0,"","2026-12-01"],
+    [3,1,199,0,"","2026-12-01"],
+    [4,1,1299,0,"","2026-12-01"],
+    [5,0,7299,0,"","2026-12-05"]
   ]
 }
