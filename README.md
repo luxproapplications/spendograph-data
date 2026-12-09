@@ -31,3 +31,4 @@ Workflows: `publish.yml` (daily, builds fuel packs and deploys Pages) and `tiles
 Only aggregated data is published. This is not a commercial service.
 
 - Serbia: mandatory retail price lists on data.gov.rs (Serbian Open Data License); published as `grocery/RS.json`, aggregated by `scripts/build-serbia.mjs` (products sold by at least 3 chains).
+- Croatia: retailers' mandatory price lists (NN 75/2025, NN 101/2026), collected and cleaned by [cijene.dev](https://cijene.dev) (daily archive; the author allows free non-commercial use of the data in applications); published as `grocery/HR.json`, aggregated by `scripts/build-croatia.mjs` (grocery products with a real EAN sold by at least 3 chains, median price per chain; drugstores, fuel and kiosks are excluded).
