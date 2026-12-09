@@ -43,12 +43,13 @@ jobs:
           cp -r tiles site/tiles
           cp README.md site/README.md
           cp privacy.html site/privacy.html
+          cp terms.html site/terms.html
           cat > site/index.html <<'EOF'
           <!doctype html><meta charset="utf-8"><title>Spendograph data</title>
           <h1>Spendograph data</h1>
           <p>Open data packs for the Spendograph app: daily fuel price medians (ES, IT) and monthly store and station tiles.</p>
           <p>Polish grocery prices: single recent shop receipts. Serbian grocery price lists: data.gov.rs (Serbian Open Data License). Map data © OpenStreetMap contributors, ODbL. Fuel prices: Ministerio para la Transición Ecológica (ES), MIMIT Osservaprezzi Carburanti (IT).</p>
-          <p><a href="README.md">Details</a></p>
+          <p><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a> · <a href="README.md">Details</a></p>
           EOF
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
